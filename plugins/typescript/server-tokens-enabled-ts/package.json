@@ -12,7 +12,7 @@
   },
   "devDependencies": {
     "@bytecodealliance/componentize-js": "^0.24.0",
-    "@bytecodealliance/jco": "1.42.0",
+    "@bytecodealliance/jco": "1.43.0",
     "@bytecodealliance/preview2-shim": "^0.32.0",
     "@types/node": "^26.0.0",
     "esbuild": "^0.28.1",
