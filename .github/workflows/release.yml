@@ -63,7 +63,7 @@ jobs:
       # the binary does not link. The SDK's, conversely, misses the C code it
       # carries: Lua, which mlua compiles through a build dependency, and the
       # prebuilt Lua runtime, which cargo does not know about.
-      - uses: taiki-e/install-action@v2.90.12
+      - uses: taiki-e/install-action@v2.90.13
         with:
           tool: cargo-cyclonedx@0.5.10
       - name: Generate SBOMs
