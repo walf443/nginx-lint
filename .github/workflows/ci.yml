@@ -68,7 +68,7 @@ jobs:
         with:
           persist-credentials: false
       - uses: dtolnay/rust-toolchain@stable
-      - uses: taiki-e/install-action@v2.90.12
+      - uses: taiki-e/install-action@v2.90.13
         with:
           tool: cargo-about@0.9.3
       - run: make check-licenses
