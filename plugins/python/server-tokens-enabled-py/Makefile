@@ -8,15 +8,10 @@ WIT_DIR = $(shell python -c 'import nginx_lint_plugin as p; print(p.wit_dir())')
 # for a regular install, the source tree for `make develop`).
 SDK_DIR = $(shell python -c 'import nginx_lint_plugin as p, pathlib; print(pathlib.Path(p.__file__).parent.parent)')
 
-# componentize-py 0.26 names the bindings module `wit` and nests each
-# interface under its fully-qualified WIT name
-# (wit.imports.nginx_lint.plugin_v4.types). These flags keep the layout the
-# SDK imports, which has to match the bindings it ships: wit_world.imports.<interface>.
-BINDINGS_FLAGS := --bindings-module wit_world \
-	--import-interface-name nginx-lint:plugin/types@4.0.0=types \
-	--import-interface-name nginx-lint:plugin/data-types@4.0.0=data_types \
-	--import-interface-name nginx-lint:plugin/config-api@4.0.0=config_api \
-	--import-interface-name nginx-lint:plugin/parser-types@4.0.0=parser_types
+# The flags that make componentize-py lay the bindings out as
+# wit_world.imports.<interface>, which the SDK imports. The SDK derives them
+# from the WIT it ships, so they follow it across WIT versions.
+BINDINGS_FLAGS = $(shell python -m nginx_lint_plugin.componentize)
 
 .PHONY: build test typecheck test-e2e clean
 

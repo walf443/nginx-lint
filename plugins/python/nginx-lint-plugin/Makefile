@@ -4,15 +4,12 @@ PY_DIR := python
 PKG_DIR := $(PY_DIR)/nginx_lint_plugin
 TMP_DIR := .bindings-tmp
 
-# componentize-py 0.26 names the bindings module `wit` and nests each
-# interface under its fully-qualified WIT name
-# (wit.imports.nginx_lint.plugin_v4.types). These flags keep the layout the
-# SDK and its plugins import: wit_world.imports.<interface>.
-BINDINGS_FLAGS := --bindings-module wit_world \
-	--import-interface-name nginx-lint:plugin/types@4.0.0=types \
-	--import-interface-name nginx-lint:plugin/data-types@4.0.0=data_types \
-	--import-interface-name nginx-lint:plugin/config-api@4.0.0=config_api \
-	--import-interface-name nginx-lint:plugin/parser-types@4.0.0=parser_types
+# The flags that lay the bindings out as wit_world.imports.<interface>, the
+# layout the SDK and its plugins import (componentize-py 0.26 defaults to
+# wit.imports.<namespace>.<package>_v<N>.<interface>). Derived from the WIT by
+# the same module plugins call, run as a script because the package cannot
+# be imported before its bindings exist.
+BINDINGS_FLAGS := $(shell python $(PKG_DIR)/componentize.py $(WIT_DIR))
 
 .PHONY: bindings copy-wit copy-testkit install develop test clean
 
@@ -59,4 +56,5 @@ test:
 
 clean:
 	rm -rf $(TMP_DIR) $(PY_DIR)/wit_world $(PY_DIR)/componentize_py_types.py \
+		$(PY_DIR)/componentize_py_exports.py \
 		$(PKG_DIR)/wit $(PKG_DIR)/wasm dist __pycache__

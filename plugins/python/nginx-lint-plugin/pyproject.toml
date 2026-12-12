@@ -50,11 +50,12 @@ Documentation = "https://github.com/walf443/nginx-lint/blob/main/plugins/python/
 #
 # The componentize-py pin must match the one in
 # ../server-tokens-enabled-py/pyproject.toml and fall within the series in
-# [project] dependencies (it is here too because
-# `make bindings` runs before the package is installed): this generates the bindings a
-# plugin is built against, and componentize-py injects its own matching
-# runtime at componentize time, so a mismatch is a silent skew rather than a
-# build error.
+# [project] dependencies (it is here too because `make bindings` runs before
+# the package is installed): this generates the bindings a plugin is built
+# against, and componentize-py injects its own runtime at componentize time.
+# The dependency allows any 0.26.x on the assumption that a patch release
+# keeps the generated bindings compatible; a new minor release may not, and
+# the mismatch is a silent skew rather than a build error.
 [dependency-groups]
 dev = [
     "pytest",

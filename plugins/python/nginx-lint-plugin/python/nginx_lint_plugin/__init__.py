@@ -57,7 +57,11 @@ def wit_dir() -> Path:
     SDK ships it. Pass this to its `-d` option:
 
         componentize-py -d "$(python -c 'import nginx_lint_plugin as p; print(p.wit_dir())')" \\
-            -w plugin-rules componentize app -o plugin.wasm --stub-wasi
+            -w plugin-rules $(python -m nginx_lint_plugin.componentize) \\
+            componentize app -o plugin.wasm --stub-wasi
+
+    The ``nginx_lint_plugin.componentize`` flags lay out the bindings the
+    way the SDK imports them; a build without them fails.
 
     Raises FileNotFoundError if the installed package has no bundled WIT,
     which happens when it was built without the Makefile's `copy-wit` step

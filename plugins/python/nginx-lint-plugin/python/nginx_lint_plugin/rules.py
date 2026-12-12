@@ -68,7 +68,11 @@ class Rule(ABC):
 
 def define_rules(*rules: Rule) -> Type[WorldExports]:
     """Build the ``plugin-rules`` world class for these rules, in this order,
-    and register it as the component's exports (the last call wins).
+    and register it as the component's exports.
+
+    Every call replaces the registration, so the class componentized is the
+    one from the last call made while the app is imported: call it once, at
+    the app's module level, and not from modules the app imports.
 
     Its ``check`` runs only the rules named in its ``rules`` argument (the
     host asks only for enabled ones), ignores names it does not carry, and

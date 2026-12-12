@@ -68,7 +68,8 @@ interface definition to build against:
 
 ```bash
 componentize-py -d "$(python -c 'import nginx_lint_plugin as p; print(p.wit_dir())')" \
-    -w plugin-rules componentize app -o plugin.wasm --stub-wasi \
+    -w plugin-rules $(python -m nginx_lint_plugin.componentize) \
+    componentize app -o plugin.wasm --stub-wasi \
     -p . -p "$(python -c 'import nginx_lint_plugin as p, pathlib; print(pathlib.Path(p.__file__).parent.parent)')"
 ```
 
