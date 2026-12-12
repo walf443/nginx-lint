@@ -4,6 +4,13 @@ PY_DIR := python
 PKG_DIR := $(PY_DIR)/nginx_lint_plugin
 TMP_DIR := .bindings-tmp
 
+# The flags that lay the bindings out as wit_world.imports.<interface>, the
+# layout the SDK and its plugins import (componentize-py 0.26 defaults to
+# wit.imports.<namespace>.<package>_v<N>.<interface>). Derived from the WIT by
+# the same module plugins call, run as a script because the package cannot
+# be imported before its bindings exist.
+BINDINGS_FLAGS := $(shell python $(PKG_DIR)/componentize.py $(WIT_DIR))
+
 .PHONY: bindings copy-wit copy-testkit install develop test clean
 
 # Ship the WIT inside the package (like the TS SDK's `files: [..., "wit"]`)
@@ -29,10 +36,10 @@ copy-testkit:
 # componentize-py refuses to write into an existing directory, hence the
 # temporary one.
 bindings:
-	rm -rf $(TMP_DIR) $(PY_DIR)/wit_world $(PY_DIR)/componentize_py_types.py
-	componentize-py -d $(WIT_DIR) -w plugin-rules bindings $(TMP_DIR)
+	rm -rf $(TMP_DIR) $(PY_DIR)/wit_world $(PY_DIR)/componentize_py_types.py $(PY_DIR)/componentize_py_exports.py
+	componentize-py -d $(WIT_DIR) -w plugin-rules $(BINDINGS_FLAGS) bindings $(TMP_DIR)
 	cp -R $(TMP_DIR)/wit_world $(PY_DIR)/
-	cp $(TMP_DIR)/componentize_py_types.py $(PY_DIR)/
+	cp $(TMP_DIR)/componentize_py_types.py $(TMP_DIR)/componentize_py_exports.py $(PY_DIR)/
 	# PEP 561 marker: without it type checkers ignore the generated annotations
 	touch $(PY_DIR)/wit_world/py.typed
 	rm -rf $(TMP_DIR)
@@ -49,4 +56,5 @@ test:
 
 clean:
 	rm -rf $(TMP_DIR) $(PY_DIR)/wit_world $(PY_DIR)/componentize_py_types.py \
+		$(PY_DIR)/componentize_py_exports.py \
 		$(PKG_DIR)/wit $(PKG_DIR)/wasm dist __pycache__

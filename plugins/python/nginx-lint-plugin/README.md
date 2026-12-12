@@ -68,7 +68,8 @@ interface definition to build against:
 
 ```bash
 componentize-py -d "$(python -c 'import nginx_lint_plugin as p; print(p.wit_dir())')" \
-    -w plugin-rules componentize app -o plugin.wasm --stub-wasi \
+    -w plugin-rules $(python -m nginx_lint_plugin.componentize) \
+    componentize app -o plugin.wasm --stub-wasi \
     -p . -p "$(python -c 'import nginx_lint_plugin as p, pathlib; print(pathlib.Path(p.__file__).parent.parent)')"
 ```
 
@@ -81,8 +82,8 @@ can copy.
 
 A plugin is one or more rules. Each rule is a `Rule` subclass: its metadata
 (`spec`), the directive names it reads (`relevant_directives`), and a
-`check`. `define_rules` builds the world class the host calls, which
-componentize-py looks up as `WitWorld`:
+`check`. `define_rules` builds the world class the host calls and registers it as the
+component's exports; bind it at module level in the app (as `WitWorld` here):
 
 ```python
 from nginx_lint_plugin import (
