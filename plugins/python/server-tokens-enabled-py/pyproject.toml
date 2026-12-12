@@ -22,8 +22,10 @@ dependencies = [
 # resolved by a build backend, which this project deliberately lacks.
 # Install with `pip install --group dev` (pip 25.1+) or `uv sync --group dev`.
 #
-# Keep the componentize-py pin in sync with the SDK's dev group: it must
-# generate the bindings and build the component with the same version.
+# Keep the componentize-py pin in sync with the SDK's (its dependencies and
+# dev group): it must generate the bindings and build the component with the
+# same version. Installing the SDK already brings the pinned version; it is
+# listed here so the tooling can be installed before the SDK is.
 [dependency-groups]
 dev = [
     "pytest",
