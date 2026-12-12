@@ -61,18 +61,20 @@ artifacts = [
     "python/wit_world/**/*.py",
     "python/wit_world/py.typed",
     "python/componentize_py_types.py",
+    "python/componentize_py_exports.py",
     "python/nginx_lint_plugin/wit/*.wit",
     "python/nginx_lint_plugin/wasm/*.wasm",
 ]
 
 [tool.hatch.build.targets.wheel]
 # Everything under python/ installs top-level: nginx_lint_plugin plus the
-# componentize-py bindings wit_world / componentize_py_types, which must
+# componentize-py bindings wit_world / componentize_py_types / componentize_py_exports, which must
 # stay top-level so the same imports resolve inside a componentized plugin
 only-include = [
     "python/nginx_lint_plugin",
     "python/wit_world",
     "python/componentize_py_types.py",
+    "python/componentize_py_exports.py",
 ]
 sources = ["python"]
 
