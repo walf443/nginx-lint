@@ -50,7 +50,7 @@ Documentation = "https://github.com/walf443/nginx-lint/blob/main/plugins/python/
 [dependency-groups]
 dev = [
     "pytest",
-    "componentize-py==0.25.1",
+    "componentize-py==0.26.0",
 ]
 
 [tool.hatch.build]
