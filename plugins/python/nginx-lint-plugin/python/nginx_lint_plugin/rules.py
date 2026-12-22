@@ -13,8 +13,9 @@ class to the rules with :func:`define_rules`::
 
     WitWorld = define_rules(ServerTokens())
 
-componentize-py looks the class up by that name in the app module, so the
-assignment has to be to ``WitWorld``. The host loads the component as one
+:func:`define_rules` registers the class as the component's exports with
+componentize-py, so any name works; the examples bind it to ``WitWorld``,
+the name componentize-py before 0.26 looked up. The host loads the component as one
 rule per entry, each with its own name, documentation and configuration;
 ``check`` reconstructs the config once and runs the rules the host asked
 for over it.
@@ -23,7 +24,8 @@ for over it.
 from abc import ABC, abstractmethod
 from typing import ClassVar, List, Optional, Sequence, Type
 
-from wit_world import WitWorld
+import componentize_py_exports
+from wit_world import WorldExports
 from wit_world.imports.config_api import Config
 from wit_world.imports.types import LintError, PluginSpec
 
@@ -64,8 +66,13 @@ class Rule(ABC):
         raise NotImplementedError
 
 
-def define_rules(*rules: Rule) -> Type[WitWorld]:
-    """Build the ``plugin-rules`` world class for these rules, in this order.
+def define_rules(*rules: Rule) -> Type[WorldExports]:
+    """Build the ``plugin-rules`` world class for these rules, in this order,
+    and register it as the component's exports.
+
+    Every call replaces the registration, so the class componentized is the
+    one from the last call made while the app is imported: call it once, at
+    the app's module level, and not from modules the app imports.
 
     Its ``check`` runs only the rules named in its ``rules`` argument (the
     host asks only for enabled ones), ignores names it does not carry, and
@@ -95,7 +102,7 @@ def define_rules(*rules: Rule) -> Type[WitWorld]:
             )
     ordered: List[Rule] = list(rules)
 
-    class Rules(WitWorld):
+    class Rules(WorldExports):
         def specs(self) -> List[PluginSpec]:
             return [rule.spec for rule in ordered]
 
@@ -109,6 +116,11 @@ def define_rules(*rules: Rule) -> Type[WitWorld]:
                 errors.extend(rule.check(config, path))
             return errors
 
+    # What `@wit_world.guest` does, minus its refusal of a second
+    # registration: a plugin's tests build several worlds in one process,
+    # and only the module-level one in the app is componentized. The key is
+    # the bindings module, fixed to wit_world by the Makefiles.
+    componentize_py_exports.EXPORTS["wit_world"] = Rules
     return Rules
 
 

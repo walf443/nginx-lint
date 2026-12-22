@@ -388,7 +388,7 @@ jobs:
       - name: Check the wheel is self-contained
         run: |
           "$RUNNER_TEMP/wheel-venv/bin/python" - <<'PY'
-          import componentize_py_types, wit_world  # the generated bindings
+          import componentize_py_types, componentize_py_exports, wit_world  # the generated bindings
           import nginx_lint_plugin
           from nginx_lint_plugin import testing  # pulls in wasmtime and the wasm
 
@@ -434,7 +434,7 @@ jobs:
       - name: Check the sdist-built package works
         run: |
           "$RUNNER_TEMP/sdist-venv/bin/python" - <<'PY'
-          import componentize_py_types, wit_world  # the generated bindings
+          import componentize_py_types, componentize_py_exports, wit_world  # the generated bindings
           import nginx_lint_plugin
           from nginx_lint_plugin import testing  # pulls in wasmtime and the wasm
 

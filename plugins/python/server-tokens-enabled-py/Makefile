@@ -8,10 +8,15 @@ WIT_DIR = $(shell python -c 'import nginx_lint_plugin as p; print(p.wit_dir())')
 # for a regular install, the source tree for `make develop`).
 SDK_DIR = $(shell python -c 'import nginx_lint_plugin as p, pathlib; print(pathlib.Path(p.__file__).parent.parent)')
 
+# The flags that make componentize-py lay the bindings out as
+# wit_world.imports.<interface>, which the SDK imports. The SDK derives them
+# from the WIT it ships, so they follow it across WIT versions.
+BINDINGS_FLAGS = $(shell python -m nginx_lint_plugin.componentize)
+
 .PHONY: build test typecheck test-e2e clean
 
 build:
-	componentize-py -d "$(WIT_DIR)" -w plugin-rules componentize app -o $(WASM) --stub-wasi \
+	componentize-py -d "$(WIT_DIR)" -w plugin-rules $(BINDINGS_FLAGS) componentize app -o $(WASM) --stub-wasi \
 		-p . -p "$(SDK_DIR)"
 
 # Unit tests (plain pytest; requires the SDK installed:

@@ -132,6 +132,6 @@ class ServerTokensEnabled(Rule):
 
 
 # The component's world: the `plugin-rules` world carrying this one rule. A
-# plugin with several rules lists them all here. componentize-py looks the
-# class up as `WitWorld`, so that is the name it has to be bound to.
+# plugin with several rules lists them all here. define_rules registers it as
+# the component's exports; the tests import it as `WitWorld`.
 WitWorld = define_rules(ServerTokensEnabled())
